@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>${Name} — BANG! Digital Edition</title>
+    <link rel="stylesheet" href="/bang/styles.css" />
+    <script src="/bang/js/site.js" defer></script>
+  </head>
+  <body class="card-page">
+    <header class="header">
+      <a class="brand" href="/bang/" aria-label="BANG! — главная">
+        <img src="/bang/assets/logo.png" alt="BANG! Digital Edition" />
+      </a>
+      <nav aria-label="Главное меню">
+        <a class="nav-link" href="/bang/#cards" data-nav="cards"><span>Cards</span></a>
+        <a class="nav-link" href="/bang/#dlcs" data-nav="dlcs"><span>DLC’s</span></a>
+        <a class="nav-link" href="/bang/#rules" data-nav="rules"><span>Rules</span></a>
+      </nav>
+      <a class="profile" data-profile href="/bang/admin/" aria-label="Аккаунт">
+        <span>Account</span>
+      </a>
+    </header>
+    <main class="paper card-paper">
+      <div class="card-page-heading">
+        <a class="back-link" href="/bang/#cards">← Все карты</a>
+        <span class="category-badge">${CategoryName}</span>
+        <h1>${Name}</h1>
+      </div>
+      <div class="paper-content">
+        <section class="description" aria-label="Полное описание">
+          <div class="rich-content">${FullDescriptionHtml}</div>
+        </section>
+        <article class="card detail-card" aria-label="Карточка и атрибуты">
+          <h2>${Name}</h2>
+          $if(HasImage)
+          <img class="detail-image" src="${ImageUrl}" alt="${Name}" />
+          $else
+          <img
+            class="detail-image"
+            src="/bang/assets/card-placeholder.svg"
+            alt="Изображение карты пока не добавлено"
+          />
+          $endif
+          <h3 class="card-section-title">Card</h3>
+          <dl class="detail-attributes">
+            <div>
+              <dt>Категория</dt>
+              <dd>${CategoryName}</dd>
+            </div>
+            $if(IsWeapon)
+            <div>
+              <dt>Тип</dt>
+              <dd>Weapon</dd>
+            </div>
+            <div>
+              <dt>Дальность</dt>
+              <dd>${AttackRange}</dd>
+            </div>
+            $endif
+            $if(IsEquipment)
+            <div>
+              <dt>Тип</dt>
+              <dd>Equipment</dd>
+            </div>
+            $endif
+            $if(IsCharacter)
+            <div>
+              <dt>Здоровье</dt>
+              <dd>${BaseHealth}</dd>
+            </div>
+            $endif
+            $if(IsRole)
+            <div>
+              <dt>Победа</dt>
+              <dd>${VictoryCondition}</dd>
+            </div>
+            <div>
+              <dt>Открыта в начале</dt>
+              <dd>$if(RevealedAtStart) Да $else Нет $endif</dd>
+            </div>
+            <div>
+              <dt>Бонус здоровья</dt>
+              <dd>${StartingHealthBonus}</dd>
+            </div>
+            $endif
+            <div>
+              <dt>Экземпляров</dt>
+              <dd>${Copies}</dd>
+            </div>
+          </dl>
+        </article>
+        <section class="effects" aria-label="Эффекты">
+          <div class="rich-content">${EffectsHtml}</div>
+        </section>
+      </div>
+      <footer class="site-footer">
+        <a href="/bang/#cards">← Вернуться в каталог</a>
+        <span>BANG! DIGITAL EDITION</span>
+      </footer>
+    </main>
+  </body>
+</html>

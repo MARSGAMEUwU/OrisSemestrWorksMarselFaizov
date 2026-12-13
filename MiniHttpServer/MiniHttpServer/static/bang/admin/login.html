@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BANG! — Вход</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <header>
+      <a data-home href="../"><img src="../assets/logo.png" alt="BANG!" /></a>
+      <h1>Вход в аккаунт</h1>
+    </header>
+    <main class="auth">
+      <h1>С возвращением</h1>
+      <form id="auth-form">
+        <label>
+          Никнейм или email
+          <input name="login" autocomplete="username" required maxlength="255" />
+        </label>
+        <label>
+          Пароль
+          <input
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            maxlength="128"
+          />
+        </label>
+        <button class="primary" id="submit">Войти</button>
+      </form>
+      <p id="status" class="status" role="status"></p>
+      <p class="links">
+        Нет аккаунта?
+        <a href="register.html">Зарегистрироваться</a>
+      </p>
+    </main>
+    <script defer src="../js/auth.js"></script>
+  </body>
+</html>

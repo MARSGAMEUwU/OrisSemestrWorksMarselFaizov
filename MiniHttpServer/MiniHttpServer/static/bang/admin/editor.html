@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BANG! — Редактор</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <header>
+      <a data-home href="../"><img src="../assets/logo.png" alt="BANG!" /></a>
+      <div>
+        <h1 id="page-title">Редактор страницы</h1>
+        <small>Изменения сохраняются только после подтверждения</small>
+      </div>
+      <span class="spacer"></span>
+      <a class="button" href="index.html">Список карт</a>
+      <button id="preview-toggle" disabled>Предпросмотр</button>
+    </header>
+    <div class="toolbar-panel">
+      <div id="toolbar"></div>
+      <div id="toolbar-status">Загрузка редактора…</div>
+    </div>
+    <main class="container">
+      <p id="status" class="status" role="status"></p>
+      <form id="meta-form">
+        <div class="fields">
+          <label>
+            Название
+            <input id="name" required maxlength="150" />
+          </label>
+          <label>
+            Slug
+            <input
+              id="slug"
+              required
+              maxlength="100"
+              pattern="[a-z0-9]+(-[a-z0-9]+)*"
+              title="Латиница, цифры и дефис"
+            />
+          </label>
+          <label>
+            Количество экземпляров
+            <input
+              id="copies"
+              type="number"
+              min="0"
+              max="2147483647"
+              step="1"
+              required
+              value="1"
+            />
+          </label>
+          <label>
+            Категория
+            <select id="category" required></select>
+          </label>
+          <label id="kind-field" hidden>
+            Тип синей карты
+            <select id="kind">
+              <option value="weapon">Weapon — оружие</option>
+              <option value="equipment">Equipment — снаряжение</option>
+            </select>
+          </label>
+          <label id="range-field" hidden>
+            Дальность атаки
+            <input
+              id="attack-range"
+              type="number"
+              min="1"
+              max="2147483647"
+              step="1"
+              value="1"
+            />
+          </label>
+          <label id="health-field" hidden>
+            Базовое здоровье
+            <input
+              id="base-health"
+              type="number"
+              min="1"
+              max="2147483647"
+              step="1"
+              value="4"
+            />
+          </label>
+          <label id="victory-field" hidden>
+            Условие победы
+            <input id="victory-condition" maxlength="1000" />
+          </label>
+          <label id="revealed-field" hidden>
+            <input id="revealed" type="checkbox" />
+            Открывается в начале игры
+          </label>
+          <label id="bonus-field" hidden>
+            Бонус здоровья
+            <input
+              id="health-bonus"
+              type="number"
+              min="0"
+              max="2147483647"
+              step="1"
+              value="0"
+            />
+          </label>
+          <label class="wide">
+            Основное изображение · JPEG / PNG / WebP, до 2 МБ
+            <input id="image" type="file" accept="image/jpeg,image/png,image/webp" />
+          </label>
+          <p class="muted wide">
+            Без нового файла существующее изображение сохраняется. В описании и эффектах
+            доступны ссылки и смайлики; дополнительные картинки не загружаются.
+          </p>
+        </div>
+      </form>
+      <div class="page-layout">
+        <section class="description">
+          <div id="description-editor" class="editable" aria-label="Full Description"></div>
+        </section>
+        <aside class="card-preview">
+          <h2 id="preview-name">Название</h2>
+          <img
+            id="preview-image"
+            src="../assets/card-placeholder.svg"
+            alt="Изображение карточки"
+          />
+          <div class="section">Card</div>
+          <dl id="preview-attributes"></dl>
+        </aside>
+        <section class="effects">
+          <div id="effects-editor" class="editable" aria-label="Effects"></div>
+        </section>
+      </div>
+      <div class="submit-bar">
+        <button id="save" class="primary" disabled>Создать</button>
+        <a id="public-link" class="button" hidden target="_blank" rel="noopener">
+          Открыть страницу
+        </a>
+      </div>
+    </main>
+
+    <script defer src="../js/editor.js"></script>
+  </body>
+</html>

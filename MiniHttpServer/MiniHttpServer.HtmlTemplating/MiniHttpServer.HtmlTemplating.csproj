@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+<ItemGroup><PackageReference Include="HtmlSanitizer" Version="11.0.75" /></ItemGroup>
+</Project>

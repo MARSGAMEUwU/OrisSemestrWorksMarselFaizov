@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BANG! — Регистрация</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <header>
+      <a data-home href="../"><img src="../assets/logo.png" alt="BANG!" /></a>
+      <h1>Регистрация</h1>
+    </header>
+    <main class="auth">
+      <h1>Создать аккаунт</h1>
+      <p class="muted">
+        После регистрации вы сможете просматривать карты. Доступ к редактору выдаётся отдельно.
+      </p>
+      <form id="auth-form" data-register>
+        <label>
+          Имя
+          <input name="name" autocomplete="given-name" required maxlength="100" />
+        </label>
+        <label>
+          Никнейм
+          <input
+            name="nickname"
+            autocomplete="username"
+            pattern="[a-zA-Z0-9_]{3,32}"
+            required
+            maxlength="32"
+            title="3–32 символа: латинские буквы, цифры, подчёркивание"
+          />
+        </label>
+        <label>
+          Дата рождения
+          <input name="birthDate" type="date" min="1900-01-01" required />
+        </label>
+        <label>
+          Email
+          <input name="email" type="email" autocomplete="email" required maxlength="255" />
+        </label>
+        <label>
+          Пароль
+          <input
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            required
+            minlength="8"
+            maxlength="128"
+          />
+        </label>
+        <label>
+          Повтор пароля
+          <input
+            name="repeat"
+            type="password"
+            autocomplete="new-password"
+            required
+            minlength="8"
+            maxlength="128"
+          />
+        </label>
+        <button class="primary" id="submit">Зарегистрироваться</button>
+      </form>
+      <p id="status" class="status" role="status"></p>
+      <p class="links">
+        <a href="login.html">Уже есть аккаунт — войти</a>
+      </p>
+    </main>
+    <script defer src="../js/auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Using Include="System.Net" />
+    <InternalsVisibleTo Include="MiniHttpServer.Authentication.Tests" />
+    <Folder Include="Routing\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MiniHttpServer.HtmlTemplating\MiniHttpServer.HtmlTemplating.csproj" />
+  </ItemGroup>
+</Project>

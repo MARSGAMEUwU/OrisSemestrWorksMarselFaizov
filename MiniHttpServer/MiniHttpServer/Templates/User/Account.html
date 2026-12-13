@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Профиль — BANG! Digital Edition</title>
+    <link rel="stylesheet" href="/bang/styles.css" />
+    <script src="/bang/js/profile.js" defer></script>
+  </head>
+  <body class="card-page">
+    <header class="header">
+      <a class="brand" href="/bang/" aria-label="BANG! — главная">
+        <img src="/bang/assets/logo.png" alt="BANG! Digital Edition" />
+      </a>
+      <nav aria-label="Главное меню">
+        <a class="nav-link" href="/bang/#cards" data-nav="cards"><span>Cards</span></a>
+        <a class="nav-link" href="/bang/#dlcs" data-nav="dlcs"><span>DLC’s</span></a>
+        <a class="nav-link" href="/bang/#rules" data-nav="rules"><span>Rules</span></a>
+      </nav>
+      <a class="profile" aria-current="page" href="/bang/account/profile" aria-label="Аккаунт">
+        <span>Профиль</span>
+      </a>
+    </header>
+    <main class="paper account-paper">
+      <a class="back-link" href="/bang/#cards">← Все карты</a>
+      <div class="account-heading">
+        <div>
+          <p>Профиль игрока</p>
+          <h1>${Name}</h1>
+          <p>@${Nickname}</p>
+        </div>
+        <img src="/bang/assets/sheriff.png" alt="" />
+      </div>
+      <dl class="account-details">
+        <div>
+          <dt>Электронная почта</dt>
+          <dd>${Email}</dd>
+        </div>
+        <div>
+          <dt>Дата рождения</dt>
+          <dd>${BirthDate}</dd>
+        </div>
+      </dl>
+      <div class="account-actions">
+        $if(EditorMod)
+        <a class="western-button" href="/bang/admin/">Управление картами</a>
+        $endif
+        <form method="post" action="/bang/account/logout">
+          <button class="western-button" type="submit">Выйти</button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>
